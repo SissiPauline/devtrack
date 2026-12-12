@@ -968,6 +968,10 @@
       "templateNotice": "यह रिपोर्ट AI ने नहीं, बल्कि एक टेम्पलेट से बनाई गई है।",
       "successToast": "आपकी कोड पर्सनालिटी रिपोर्ट तैयार है!"
     },
+    "insufficient": {
+      "title": "अभी पर्याप्त गतिविधि नहीं है",
+      "description": "आपकी पर्सनालिटी रिपोर्ट के लिए पिछले 90 दिनों में {activeDays} अलग-अलग दिनों में कम से कम {commits} कमिट चाहिए। कोडिंग जारी रखें और जल्द ही फिर देखें।"
+    },
     "errors": {
       "errorPrefix": "त्रुटि:",
       "rateLimitWithRetry": "दर सीमा पार हो गई। {minutes} मिनट में पुनः प्रयास करें।",
@@ -1628,7 +1632,7 @@
       "tableHeaderCommits": "कमिट",
       "timeRangeAria": "शीर्ष रिपॉजिटरी के लिए समय सीमा चुनें",
       "viewHealthAria": "{name} के स्वास्थ्य विवरण देखें",
-      "healthBadgeTitle": "कमिट: {commitFrequency} | पीआर मर्ज दर: {prMergeRate}% | औसत पीआर समय: {avgPrTime}घं | खुले मुद्दे: {openIssues} | अंतिम कमिट: {daysSinceLastCommit} दिन पहले",
+      "healthBadgeTitle": "कमिट: {commitFrequency} | पीआर मर्ज दर: {prMergeRate} | औसत पीआर समय: {avgPrTime}घं | खुले मुद्दे: {openIssues} | अंतिम कमिट: {daysSinceLastCommit} दिन पहले",
       "languageTooltip": "भाषा: {language}",
       "noDescription": "कोई विवरण नहीं",
       "pinnedBadge": "पिन किया गया",
@@ -1769,6 +1773,18 @@
       "medianByOthers": "दूसरों द्वारा समीक्षा की माध्यिका",
       "lines": "कोड पंक्तियाँ",
       "linesRemoved": "{count} हटाई गईं"
+    },
+    "insights": {
+      "title": "PR आकार की जानकारी",
+      "medianSize": "PR का माध्यिका आकार",
+      "changedLines": "मर्ज किए गए PR में जोड़ी और हटाई गई पंक्तियाँ",
+      "largePRs": "बड़े PR",
+      "largeShare": "मर्ज किए गए PR का {share}%",
+      "smallMergeTime": "छोटे PR का मर्ज समय",
+      "largeMergeTime": "बड़े PR का मर्ज समय",
+      "smallThreshold": "400 या उससे कम बदली गई पंक्तियाँ",
+      "largeThreshold": "400 से अधिक बदली गई पंक्तियाँ",
+      "comparisonHint": "मर्ज समय की तुलना के लिए प्रत्येक आकार समूह में कम से कम 3 मर्ज किए गए PR और उनके वैध मर्ज समय आवश्यक हैं।"
     },
     "filters": {
       "all": "सभी",
@@ -1927,6 +1943,8 @@
       "bestMonth": {
         "eyebrow": "सर्वश्रेष्ठ महीना",
         "body": "आपके सबसे व्यस्त महीने में {commits} योगदान दर्ज हुए।",
+        "emptyTitle": "इस साल कोई गतिविधि नहीं",
+        "emptyBody": "तुलना के लिए GitHub पर कोई योगदान दर्ज नहीं हुआ।",
         "metric": "सबसे उत्पादक महीना"
       },
       "languages": {
@@ -2091,7 +2109,33 @@
     "expand": "AI मेंटर खोलें",
     "collapse": "AI मेंटर समेटें",
     "weeklySummary": "साप्ताहिक सारांश · AI",
-    "noInsights": "कोडिंग जारी रखें। अधिक गतिविधि डेटा होने पर सुझाव दिखेंगे।"
+    "noInsights": "कोडिंग जारी रखें। अधिक गतिविधि डेटा होने पर सुझाव दिखेंगे।",
+    "insights": {
+      "large-commits": {
+        "title": "कमिट की ऊँची आवृत्ति",
+        "description": "जिन दिनों आप कमिट करते हैं, उन दिनों औसतन {avg, number} कमिट करते हैं।"
+      },
+      "high-consistency": {
+        "title": "बेहतरीन कोडिंग निरंतरता",
+        "description": "आपने पिछले 30 में से {activeDays, number} दिन कोड किया। नियमित अभ्यास लंबे समय में कौशल बढ़ने का सबसे मज़बूत संकेत है।"
+      },
+      "low-consistency": {
+        "title": "कोडिंग निरंतरता पर ध्यान दें",
+        "description": "पिछले महीने केवल {activeDays, plural, one {# सक्रिय दिन} other {# सक्रिय दिन}}। रोज़ 20–30 मिनट भी समय के साथ बड़ा फ़र्क लाते हैं।"
+      },
+      "repo-concentration": {
+        "title": "ज़्यादातर गतिविधि एक ही रिपॉज़िटरी में",
+        "description": "आपके {percent, number}% कमिट \"{repo}\" में हैं। अलग-अलग प्रोजेक्ट या ओपन सोर्स पर काम करने से आपके कौशल का दायरा बढ़ सकता है।"
+      },
+      "fast-prs": {
+        "title": "तेज़ PR मर्ज",
+        "description": "आपके PR का मीडियन मर्ज समय 2 दिन से कम है।"
+      },
+      "streak-milestone": {
+        "title": "{days, number} दिन की कोडिंग स्ट्रीक 🔥",
+        "description": "आप लगातार {days, number} दिनों से रोज़ कोड कर रहे हैं। यह रफ़्तार बनाए रखें — स्ट्रीक से आदतें बनती हैं।"
+      }
+    }
   },
   "achievementProgress": {
     "title": "उपलब्धियों की प्रगति",
